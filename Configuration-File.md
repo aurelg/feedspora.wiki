@@ -72,8 +72,9 @@ Client post contents will end with the specified text, followed by the relevant 
     consumer_token: 'my_consumer_token'
     consumer_secret: 'my_consumer_secret'
     access_token: 'my_access_token'
-    access_token_secret: 'my_access_token_scret'
+    access_token_secret: 'my_access_token_secret'
 
+Refer to [Client Notes: Twitter](https://github.com/aurelg/feedspora/wiki/Client-Notes#twitter) for information on where to find the required token information.
 ### `post_include_media: true`
 If specified, image media from RSS feed sources will attempt to be included as part of the posted tweet.
 ### `post_include_content: true`
