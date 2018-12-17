@@ -8,13 +8,13 @@ The `feedspora.yml.template` file provides a good starting point for defining yo
 
 # accounts
 The **accounts** section is where the details of the clients are defined.  At least one client must be defined, of the supported types:
-* Facebook (FacebookClient)
-* Twitter (TweepyClient)
-* LinkedIn (LinkedInClient)
-* Diaspora (DiaspyClient)
-* WordPress (WPClient)
-* Mastodon (MastodonClient)
-* Shaarli (ShaarpyClient)
+* [Facebook (FacebookClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#facebook-facebookclient)
+* [Twitter (TweepyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#twitter-tweepyclient)
+* [LinkedIn (LinkedInClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#linkedin-linkedinclient)
+* [Diaspora (DiaspyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#diaspora-diaspyclient)
+* [WordPress (WPClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#wordpress-wpclient)
+* [Mastodon (MastodonClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#mastodon-mastodonclient)
+* [Shaarli (ShaarpyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#shaarli-shaarpyclient)
 
 You can also have multiple definitions of the same client, as long as their `name` attribute is different
 ## Common Options
