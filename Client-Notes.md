@@ -1,0 +1,19 @@
+All of the client types supported by FeedSpora require some sort of authentication to allow automated posting by FeedSpora.  This and other client-specific information is detailed in the sections below.
+
+# Twitter
+Before FeedSpora can post to your Twitter account, you will first need to register the application.  Follow the procedure below to register the application and get the necessary keys/tokens to provide to FeedSpora.
+1. If you don't already have one, you will need to create an account on the Twitter Developers website at https://developer.twitter.com
+2. When logged into your Twitter Developers account, access the **Apps** section of the website (currently, a pull-down under your account name in the upper right)
+3. Click the _**Create an app**_ button, then provide the required information in the form presented
+   * _App name_: A value of _FeedSpora_<your_Twitter_login>_ is suggested
+   * _Application description_: "A bot for posting tweets from RSS/Atom feeds"
+   * _Website URL_: https://github.com/aurelg/feedspora is suggested
+   * _Tell us how this app will be used_: "This app will be used to post tweets from an RSS/Atom feed to my Twitter account on a periodic basis."
+
+   No other values are needed or should be selected.  Click the _**Create**_ button to continue.
+4. Review the Developer Terms, specifically the information regarding **Automation**, so you aware of the expectations of how this app can/should be used.  Click the _**Create**_ button to create the app.
+5. Access the app's _Keys and tokens_ tab
+   - There should already be two values under **Consumer API keys**, noted as _(API key)_ and _(API secret key)_
+   - In the **Access token & access token secret** section, click the _**Create**_ button to create the _(Access token)_ and _(Access token secret)_
+
+   The four values above need to be specified in the [FeedSpora configuration file for the _TweepyClient_ specification](https://github.com/aurelg/feedspora/wiki/Configuration-File#twitter-tweepyclient)
