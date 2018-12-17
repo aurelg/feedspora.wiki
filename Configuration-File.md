@@ -16,7 +16,7 @@ The **accounts** section is where the details of the clients are defined.  At le
 * Mastodon (MastodonClient)
 * Shaarli (ShaarpyClient)
 
-You can also have multiple definitions of the same client, as long as their `**name**` attribute is different
+You can also have multiple definitions of the same client, as long as their `name` attribute is different
 ## Common Options
 None of the options below are required, but are provided to further customize the content of the postings created from feed items
 ### `name: 'My Client Name'`
@@ -48,9 +48,9 @@ A zero value indicates that an unlimited number of postings are allowed.
 
 If this value is greater than 0, it defines the maximum number of feed entries to post on a per-run basis.
 
-If this value is less than 0, no postings are created, but an entry is created in the "published" database as if the posting had been created.  This allows you to "seed" the published database, which is especially useful when first starting up posting of a feed with a lot of entries.
+If this value is less than 0, no postings are created, but an entry is created in the "published" database as if the posting _had_ been created.  This allows you to "seed" the published database, which is especially useful when first starting up posting of a feed that has a lot of entries and you were only interested in posting the most recent ones.
 ### `max_tags: 2`
-Specifies the maximum number of hashtags that will be included in the client posting
+Specifies the maximum number of hashtags that will be included in the client posting.
 ### `tags: 'tagA, tagB'`
 A comma-separated list of tags that will be added to every client posting (unless limited by length), and will supplement any tags found in the feed entry
 ### `tag_filter_opts: ''`
@@ -60,9 +60,9 @@ A comma-separated list of options that will be applied to filtering tags.  Suppo
 * `ignore_category`: don't include tags found in the feed entry's category
 * `case-sensitive`: keeps tags of the same value but different case, which are normally filtered out
 ### `post_prefix: 'BEGIN-'`
-Client posts will start with the specified text
+Client posts will start with the specified text.
 ### `post_suffix: '-END'`
-Client post contents will end with the specified text, followed by the relevant link
+Client post contents will end with the specified text, followed by the relevant link.
 
 ## Facebook (FacebookClient)
     type: 'FacebookClient'
@@ -75,9 +75,9 @@ Client post contents will end with the specified text, followed by the relevant 
     access_token_secret: 'my_access_token_scret'
 
 ### `post_include_media: true`
-If specified, image media from RSS feed sources will attempt to be included as part of the post
+If specified, image media from RSS feed sources will attempt to be included as part of the posted tweet.
 ### `post_include_content: true`
-If specified, the content of the RSS feed sources (if present) will be included within the post.  Any hashtags at the end of this content will be removed and processed separately.
+If specified, the content of the RSS feed sources (if present) will be included within the posted tweet.  Any hashtags at the end of this content will be removed and processed separately (see the tag_filter_opts option above).
 ## LinkedIn (LinkedInClient)
     type: 'LinkedInClient'
     authentication_token: 'authentication_token'
