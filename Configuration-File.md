@@ -18,7 +18,7 @@ The **accounts** section is where the details of the clients are defined.  At le
 
 You can also have multiple definitions of the same client, as long as their `name` attribute is different
 ## Common Options
-None of the options below are required, but are provided to further customize the content of the postings created from feed items
+None of the options below are required (except for `name`), but are provided to further customize the content of the postings created from feed items, and are supported by all clients.
 ### `name: 'My Client Name'`
 Specifies the name that will be used in logging or error messages, and defines the unique name for the specified client.
 ### `enabled: true`
