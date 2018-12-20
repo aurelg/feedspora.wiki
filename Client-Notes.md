@@ -17,3 +17,6 @@ Before FeedSpora can post to your Twitter account, you will first need to regist
    - In the **Access token & access token secret** section, click the _**Create**_ button to create the _(Access token)_ and _(Access token secret)_
 
    The four values above need to be specified in the [FeedSpora configuration file for the _TweepyClient_ specification](https://github.com/aurelg/feedspora/wiki/Configuration-File#twitter-tweepyclient)
+
+# WordPress
+The WordPress implementation applies to blogs hosted either at WordPress.com or at custom websites (via contributions from WordPress.org), and use the [WordPress XML-RPC API](https://codex.wordpress.org/XML-RPC_WordPress_API).
