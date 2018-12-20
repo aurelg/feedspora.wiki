@@ -79,26 +79,35 @@ Refer to [Client Notes: Twitter](https://github.com/aurelg/feedspora/wiki/Client
 If specified, image media from RSS feed sources will attempt to be included as part of the posted tweet.
 ### `post_include_content: true`
 If specified, the content of the RSS feed sources (if present) will be included within the posted tweet.  Any hashtags at the end of this content will be removed and processed separately (see [the `tag_filter_opts` option above](https://github.com/aurelg/feedspora/wiki/Configuration-File#tag_filter_opts-)).
+
 ## LinkedIn (LinkedInClient)
     type: 'LinkedInClient'
     authentication_token: 'authentication_token'
     visibility: '' # should be either 'connections-only' or 'anyone'
+
 ## Diaspora (DiaspyClient)
     type: 'DiaspyClient'
     pod: 'diaspora_pod_url'
     username: 'username'
     password: 'password'
+
 ## WordPress (WPClient)
     type: 'WPClient'
     wpurl: 'some_random_url'
     username: 'username'
     password: 'password'
+
+For `wpurl`, use the web address of the intended blog, with `/xmlrpc.php` appended to the name (i.e. `https://myawesomeblog.wordpress.com/xmlrpc.php`).
+
+The `username` and `password` can be for any account that has _Editor_ or _Administrator_ permissions for the referenced blog.
+
 ## Mastodon (MastodonClient)
     type: 'MastodonClient'
     client_id: 'client_key'
     client_secret: 'client_secret'
     access_token: 'access_token'
     url: 'base_url_mastodon'
+
 ## Shaarli (ShaarpyClient)
     type: 'ShaarpyClient'
     username: 'shaarli username'
