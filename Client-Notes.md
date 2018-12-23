@@ -20,3 +20,8 @@ Before FeedSpora can post to your Twitter account, you will first need to regist
 
 # WordPress
 The WordPress implementation applies to blogs hosted either at WordPress.com or at custom websites (via contributions from WordPress.org), and uses the [WordPress XML-RPC API](https://codex.wordpress.org/XML-RPC_WordPress_API).
+
+# Facebook
+Facebook does not allow automated posting of any content to personal pages, per the [Facebook Terms And Conditions](https://www.facebook.com/legal/terms).  However, it should still be possible to post to relevant _Pages_ or _Groups_ on Facebook.
+
+The Facebook implementation uses the [Facebook SDK](https://facebook-sdk.readthedocs.io/en/latest/). Authentication can be done either via a _User Access Token_ (the most common usage) or a _Page Access Token_. See [the information on Facebook access tokens](https://developers.facebook.com/docs/facebook-login/access-tokens) for more details on these two token types, and how to get them.
