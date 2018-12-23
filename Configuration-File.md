@@ -63,10 +63,19 @@ A comma-separated list of options that will be applied to filtering tags.  Suppo
 Client posts will start with the specified text.
 ### `post_suffix: '-END'`
 Client post contents will end with the specified text, followed by the relevant link.
+### `post_include_media: true`
+If specified, image media from RSS feed sources will attempt to be included as part of the posted tweet.
+
+NOTE: This option is not supported by the Diaspora, Facebook, LinkedIn Mastodon, or Shaarli clients
+### `post_include_content: true`
+If specified, the content of the RSS feed sources (if present) will be included within the posted tweet.  Any hashtags at the end of this content will be removed and processed separately (see [the `tag_filter_opts` option above](https://github.com/aurelg/feedspora/wiki/Configuration-File#tag_filter_opts-)).
+
+NOTE: This option is not supported by the Diaspora, Facebook, LinkedIn Mastodon, or Shaarli clients
 
 ## Facebook (FacebookClient)
     type: 'FacebookClient'
     token: 'your_facebook_token'
+
 ## Twitter (TweepyClient)
     type: 'TweepyClient'
     consumer_token: 'my_consumer_token'
@@ -75,10 +84,6 @@ Client post contents will end with the specified text, followed by the relevant 
     access_token_secret: 'my_access_token_secret'
 
 Refer to [Client Notes: Twitter](https://github.com/aurelg/feedspora/wiki/Client-Notes#twitter) for information on where to find the required token information.
-### `post_include_media: true`
-If specified, image media from RSS feed sources will attempt to be included as part of the posted tweet.
-### `post_include_content: true`
-If specified, the content of the RSS feed sources (if present) will be included within the posted tweet.  Any hashtags at the end of this content will be removed and processed separately (see [the `tag_filter_opts` option above](https://github.com/aurelg/feedspora/wiki/Configuration-File#tag_filter_opts-)).
 
 ## LinkedIn (LinkedInClient)
     type: 'LinkedInClient'
@@ -100,6 +105,8 @@ If specified, the content of the RSS feed sources (if present) will be included 
 For `wpurl`, use the web address of the intended blog, with `/xmlrpc.php` appended to the name (i.e. `https://myawesomeblog.wordpress.com/xmlrpc.php`).
 
 The `username` and `password` can be for any account that has _Editor_ or _Administrator_ permissions for the referenced blog.
+### `post_link_content: true`
+If specified, the content from the link associated with the RSS/Atom feed entry will be posted, rather than the content of that entry. Stated another way, this causes the contents of the page referenced by the RSS/Atom feed entry to be included in the posted article.
 
 ## Mastodon (MastodonClient)
     type: 'MastodonClient'
