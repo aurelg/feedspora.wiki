@@ -1,4 +1,4 @@
-All of the client types supported by FeedSpora require some sort of authentication to allow automated posting by FeedSpora.  This and other client-specific information is detailed in the sections below.
+All of the client types supported by FeedSpora require some sort of authentication to allow automated posting by FeedSpora.  Obviously, the first step to posting to any of these client types is to have a valid account on the associated service. The information about the authentication needed by FeedSpora and other useful client-specific information is detailed in the sections below.
 
 # Twitter
 Before FeedSpora can post to your Twitter account, you will first need to register the application.  Follow the procedure below to register the application and get the necessary keys/tokens to provide to FeedSpora.
@@ -19,4 +19,4 @@ Before FeedSpora can post to your Twitter account, you will first need to regist
    The four values above need to be specified in the [FeedSpora configuration file for the _TweepyClient_ specification](https://github.com/aurelg/feedspora/wiki/Configuration-File#twitter-tweepyclient)
 
 # WordPress
-The WordPress implementation applies to blogs hosted either at WordPress.com or at custom websites (via contributions from WordPress.org), and use the [WordPress XML-RPC API](https://codex.wordpress.org/XML-RPC_WordPress_API).
+The WordPress implementation applies to blogs hosted either at WordPress.com or at custom websites (via contributions from WordPress.org), and uses the [WordPress XML-RPC API](https://codex.wordpress.org/XML-RPC_WordPress_API).
