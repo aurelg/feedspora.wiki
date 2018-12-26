@@ -66,15 +66,18 @@ Client post contents will end with the specified text, followed by the relevant 
 ### `post_include_media: true`
 If specified, image media from RSS feed sources will attempt to be included as part of the posted tweet.
 
-NOTE: This option is not supported by the Diaspora, Facebook, LinkedIn Mastodon, or Shaarli clients
+NOTE: This option is not supported by the Diaspora, LinkedIn, Mastodon, or Shaarli clients
 ### `post_include_content: true`
 If specified, the content of the RSS feed sources (if present) will be included within the posted tweet.  Any hashtags at the end of this content will be removed and processed separately (see [the `tag_filter_opts` option above](https://github.com/aurelg/feedspora/wiki/Configuration-File#tag_filter_opts-)).
 
-NOTE: This option is not supported by the Diaspora, Facebook, LinkedIn Mastodon, or Shaarli clients
+NOTE: This option is not supported by the Diaspora, LinkedIn, Mastodon, or Shaarli clients
 
 ## Facebook (FacebookClient)
     type: 'FacebookClient'
     token: 'your_facebook_token'
+    post_to_id: 'facebook_page_or_group_id'
+
+Refer to [Client Notes: Twitter](https://github.com/aurelg/feedspora/wiki/Client-Notes#facebook) for information on where to find the required token information.
 
 ## Twitter (TweepyClient)
     type: 'TweepyClient'
