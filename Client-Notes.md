@@ -29,8 +29,10 @@ The Facebook implementation uses the [Facebook SDK](https://facebook-sdk.readthe
 ## Posting To A Facebook Page
 * Requires a _Page Access Token_ (and the user must have the _manage_pages_ and _publish_pages_ permissions for that page)
 * The [Facebook Graph API Explorer](https://developers.facebook.com/tools/explorer) can be used to generate a temporary page access token with the necessary permissions
+* FeedSpora requires the page id (included in the page's URL)
 
 ## Posting To A Facebook Group
 * Requires a _User Access Token_ (and the user must have the _publish_to_groups_ permissions for that group)
 * Requires an approved application
 * Requires the group to install the application
+* FeedSpora requires the group page id (included in the group page's URL)
