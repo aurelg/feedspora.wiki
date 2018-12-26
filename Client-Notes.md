@@ -22,6 +22,15 @@ Before FeedSpora can post to your Twitter account, you will first need to regist
 The WordPress implementation applies to blogs hosted either at WordPress.com or at custom websites (via contributions from WordPress.org), and uses the [WordPress XML-RPC API](https://codex.wordpress.org/XML-RPC_WordPress_API).
 
 # Facebook
-Facebook does not allow automated posting of any content to personal pages, per the [Facebook Terms And Conditions](https://www.facebook.com/legal/terms).  However, it should still be possible to post to relevant _Pages_ or _Groups_ on Facebook (where Facebook's [policies for Pages, Groups, and Events](https://www.facebook.com/policies/pages_groups_events/#) apply).
+Facebook does not allow automated posting of any content to personal pages, per the [Facebook Terms And Conditions](https://www.facebook.com/legal/terms).  Automated posting to relevant _Pages_ or _Groups_ on Facebook is still supported, however.  See Facebook's [policies for Pages, Groups, and Events](https://www.facebook.com/policies/pages_groups_events/#) for more information.
 
-The Facebook implementation uses the [Facebook SDK](https://facebook-sdk.readthedocs.io/en/latest/). Authentication can be done either via a _User Access Token_ (the most common usage) or a _Page Access Token_. See [the information on Facebook access tokens](https://developers.facebook.com/docs/facebook-login/access-tokens) for more details on these two token types, and how to get them.
+The Facebook implementation uses the [Facebook SDK](https://facebook-sdk.readthedocs.io/en/latest/). Authentication requires a token that is assigned by Facebook, which further requires definition and approval of an application.  To set up an application, you will need to access [the Facebook Developer website](https://developers.facebook.com/apps/) with your Facebook login. See [the information on Facebook access tokens](https://developers.facebook.com/docs/facebook-login/access-tokens) for more details on the _Page Access Token_ and _User Access Token_ types, and how to get them.
+
+## Posting To A Facebook Page
+* Requires a _Page Access Token_ (and the user must have the _manage_pages_ and _publish_pages_ permissions for that page)
+* The [Facebook Graph API Explorer](https://developers.facebook.com/tools/explorer) can be used to generate a temporary page access token with the necessary permissions
+
+## Posting To A Facebook Group
+* Requires a _User Access Token_ (and the user must have the _publish_to_groups_ permissions for that group)
+* Requires an approved application
+* Requires the group to install the application
