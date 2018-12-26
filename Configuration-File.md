@@ -77,7 +77,7 @@ NOTE: This option is not supported by the Diaspora, LinkedIn, Mastodon, or Shaar
     token: 'your_facebook_token'
     post_to_id: 'facebook_page_or_group_id'
 
-Refer to [Client Notes: Twitter](https://github.com/aurelg/feedspora/wiki/Client-Notes#facebook) for information on where to find the required token information.
+Refer to [Client Notes: Facebook](https://github.com/aurelg/feedspora/wiki/Client-Notes#facebook) for information on where to find the required token and page ID information.
 
 ## Twitter (TweepyClient)
     type: 'TweepyClient'
