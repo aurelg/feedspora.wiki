@@ -56,6 +56,6 @@ Finally, to get an access token from the authorization code, execute the command
 
 `curl -X POST --http1.1 "https://www.linkedin.com/oauth/v2/accessToken" --cookie "X-Csrf-Token: 987654321" -d "grant_type=authorization_code&code=authorization_code_from_URL_redirect&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&client_id=apps_client_id&client_secret=apps_client_secret" -H "Content-Type: application/x-www-form-urlencoded"`
 
-This command will produce a JSON response including the `access_token` value required by FeedSpora.
+This command will produce a JSON response including the `access_token` value required by FeedSpora.  Note that this access token has a limited lifetime and will need to be updated periodically.
 
 Refer to [the full LinkedIn authentication procedure](https://developer.linkedin.com/docs/oauth2#) for more details.
