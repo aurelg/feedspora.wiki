@@ -36,3 +36,11 @@ The Facebook implementation uses the [Facebook SDK](https://facebook-sdk.readthe
 * Requires an approved application
 * Requires the group to install the application
 * FeedSpora requires the group page id (included in the group page's URL)
+
+
+# LinkedIn
+Start by defining an application on the [LinkedIn Developer Console](https://www.linkedin.com/developer/apps). 
+
+https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=apps_client_id&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&state=987654321
+
+curl -X POST --http1.1 "https://www.linkedin.com/oauth/v2/accessToken" --cookie "X-Csrf-Token: 987654321" -d "grant_type=authorization_code&code=authorization_code_from_URL_redirect&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&client_id=apps_client_id&client_secret=apps_client_secret" -H "Content-Type: application/x-www-form-urlencoded"
