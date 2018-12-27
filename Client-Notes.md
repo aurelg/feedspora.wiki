@@ -52,7 +52,8 @@ Once the application has been created, values for both **Client ID** and **Clien
 The first step is to get an authorization code.  Do this by using a web browser to access the URL:
 `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=apps_client_id&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&state=987654321`, making sure to replace _apps_client_id_ with your application's **Client ID** value.  This will respond by presenting a screen where the application's request to access your LinkedIn profile can be accepted (or rejected). Once accepted, the browser is then redirected to the _https://www.example.com/auth/linkedin_ URL, with additional parameters in the URL.  Use the value of the _code_ parameter in the command below.
 
-Finally, to get an access token from the authorization code, execute the command below on the command line, being sure to replace _authorization_code_from_URL_redirect_, _apps_client_id_, and _apps_client_secret_ with appropriate values from the browser redirect command above and your application's **Client ID** and **Client Secret**, respectively:
+Finally, to get an access token from the authorization code, execute the command below on the command line, being sure to replace _authorization_code_from_URL_redirect_ with the _code_ value from the browser redirect command above, _apps_client_id_ with your application's **Client ID**, and _apps_client_secret_ with your application's **Client Secret**.
+
 `curl -X POST --http1.1 "https://www.linkedin.com/oauth/v2/accessToken" --cookie "X-Csrf-Token: 987654321" -d "grant_type=authorization_code&code=authorization_code_from_URL_redirect&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&client_id=apps_client_id&client_secret=apps_client_secret" -H "Content-Type: application/x-www-form-urlencoded"`
 
 This command will produce a JSON response including the `access_token` value required by FeedSpora.
