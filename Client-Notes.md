@@ -39,8 +39,22 @@ The Facebook implementation uses the [Facebook SDK](https://facebook-sdk.readthe
 
 
 # LinkedIn
-Start by defining an application on the [LinkedIn Developer Console](https://www.linkedin.com/developer/apps). 
+Start by defining an application on the [LinkedIn Developer Console](https://www.linkedin.com/developer/apps). Provide appropriate values for all required fields.
 
-https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=apps_client_id&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&state=987654321
+Be sure and check the permissions for both
+* _r_basicprofile_ (checked by default)
+* _w_share_
 
-curl -X POST --http1.1 "https://www.linkedin.com/oauth/v2/accessToken" --cookie "X-Csrf-Token: 987654321" -d "grant_type=authorization_code&code=authorization_code_from_URL_redirect&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&client_id=apps_client_id&client_secret=apps_client_secret" -H "Content-Type: application/x-www-form-urlencoded"
+For the purposes of the examples below, add the **OAuth 2.0 Authorized Redirect URLs** as _https://www.example.com/auth/linkedin_.
+
+Once the application has been created, values for both **Client ID** and **Client Secret** will be displayed.  These values will be used in the steps below.
+
+The first step is to get an authorization code.  Do this by using a web browser to access the URL:
+`https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=apps_client_id&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&state=987654321`, making sure to replace _apps_client_id_ with your application's **Client ID** value.  This will respond by presenting a screen where the application's request to access your LinkedIn profile can be accepted (or rejected). Once accepted, the browser is then redirected to the _https://www.example.com/auth/linkedin_ URL, with additional parameters in the URL.  Use the value of the _code_ parameter in the command below.
+
+Finally, to get an access token from the authorization code, execute the command below on the command line, being sure to replace _authorization_code_from_URL_redirect_, _apps_client_id_, and _apps_client_secret_ with appropriate values from the browser redirect command above and your application's **Client ID** and **Client Secret**, respectively:
+`curl -X POST --http1.1 "https://www.linkedin.com/oauth/v2/accessToken" --cookie "X-Csrf-Token: 987654321" -d "grant_type=authorization_code&code=authorization_code_from_URL_redirect&redirect_uri=https%3A%2F%2Fwww.example.com%2Fauth%2Flinkedin&client_id=apps_client_id&client_secret=apps_client_secret" -H "Content-Type: application/x-www-form-urlencoded"`
+
+This command will produce a JSON response including the `access_token` value required by FeedSpora.
+
+Refer to [the full LinkedIn authentication procedure](https://developer.linkedin.com/docs/oauth2#) for more details.
