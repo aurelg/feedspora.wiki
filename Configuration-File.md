@@ -93,6 +93,8 @@ Refer to [Client Notes: Twitter](https://github.com/aurelg/feedspora/wiki/Client
     authentication_token: 'authentication_token'
     visibility: '' # should be either 'connections-only' or 'anyone'
 
+Refer to [Client Notes: LinkedIn](https://github.com/aurelg/feedspora/wiki/Client-Notes#linkedin) for information on where to find the required token information.
+
 ## Diaspora (DiaspyClient)
     type: 'DiaspyClient'
     pod: 'diaspora_pod_url'
