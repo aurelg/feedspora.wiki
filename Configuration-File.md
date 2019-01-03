@@ -70,7 +70,7 @@ NOTE: This option is not supported by the Mastodon or Shaarli clients
 ### `post_include_content: true`
 If specified, the content of the RSS feed sources (if present) will be included within the posted tweet.  Any hashtags at the end of this content will be removed and processed separately (see [the `tag_filter_opts` option above](https://github.com/aurelg/feedspora/wiki/Configuration-File#tag_filter_opts-)).
 
-NOTE: This option is not supported by the Mastodon or Shaarli clients
+NOTE: This option is not supported by the Mastodon client
 
 ## Facebook (FacebookClient)
     type: 'FacebookClient'
@@ -91,7 +91,7 @@ Refer to [Client Notes: Twitter](https://github.com/aurelg/feedspora/wiki/Client
 ## LinkedIn (LinkedInClient)
     type: 'LinkedInClient'
     authentication_token: 'authentication_token'
-    visibility: '' # should be either 'connections-only' or 'anyone'
+    visibility: 'anyone' # should be either 'connections-only' or 'anyone' (default)
 
 Refer to [Client Notes: LinkedIn](https://github.com/aurelg/feedspora/wiki/Client-Notes#linkedin) for information on where to find the required token information.
 
@@ -127,6 +127,13 @@ If specified, the content from the link associated with the RSS/Atom feed entry 
     username: 'shaarli username'
     password: 'shaarli password'
     url: 'https://shaarli_url/u/shaarli_username/'
+    post_audience: 'public'  # should be either 'public' (default) or 'private'
+
+All required authentication parameters are as associated with your Shaarli login credentials.
+
+Note that for the value of `url`, you should use whatever URL is shown once you log into your Shaarli account via a web browser (as an example, the value of `url` for the [public demo instance of Shaarli](https://demo.shaarli.org/) would be `https://demo.shaarli.org`).
+
+Shaarli is a primarily a link-sharing service, and so has no facility for associating media with any posted material, other than its internal mechanisms.  As a result, the `post_include_media` option is not supported for this client.
 
 # feeds
 The **feeds** section defines the path to either an RSS or Atom feed URL or file.  At least one feed must be defined, and all defined feeds will attempt to be read on each FeedSpora run.
