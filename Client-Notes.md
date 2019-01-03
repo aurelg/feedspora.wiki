@@ -74,7 +74,7 @@ The WordPress implementation applies to blogs hosted either at WordPress.com or 
 
 
 # Mastodon
-
+The Mastodon client is supported via the [Mastodon.py library](https://mastodonpy.readthedocs.io/en/latest/#).
 
 # Shaarli
 - [Shaarli documentation](https://shaarli.readthedocs.io/en/latest/)
