@@ -67,7 +67,7 @@ Refer to [the full LinkedIn authentication procedure](https://developer.linkedin
 
 
 # Diaspora
-
+- [The diaspora* project](https://diasporafoundation.org/)
 
 # WordPress
 The WordPress implementation applies to blogs hosted either at WordPress.com or at custom websites (via contributions from WordPress.org), and uses the [WordPress XML-RPC API](https://codex.wordpress.org/XML-RPC_WordPress_API).
@@ -77,3 +77,4 @@ The WordPress implementation applies to blogs hosted either at WordPress.com or 
 
 
 # Shaarli
+- [Shaarli documentation](https://shaarli.readthedocs.io/en/latest/)
