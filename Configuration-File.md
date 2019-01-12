@@ -121,6 +121,15 @@ If specified, the content from the link associated with the RSS/Atom feed entry 
     client_secret: 'client_secret'
     access_token: 'access_token'
     url: 'base_url_mastodon'
+    delay: 10
+    visibility: ''
+Mastodon's API limits the rate at which transactions can occur, on a per user account basis. By default, the limit is 300 requests per 5 minute time slot. This can differ from instance to instance and is subject to change. The `delay` parameter can be used to specify a delay between postings (time in seconds) so that the Mastodon instance's transaction limit is not exceeded.
+
+The `visibility` parameter imposes limits on who can see the postings:
+* _private_ - post will be visible only to followers 
+* _unlisted_ - post will be public but not appear on the public timeline 
+* _public_ - post will be public
+If not specified, the default as specified for the Mastodon account will apply.
 
 ## Shaarli (ShaarpyClient)
     type: 'ShaarpyClient'
