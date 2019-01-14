@@ -74,7 +74,18 @@ The WordPress implementation applies to blogs hosted either at WordPress.com or 
 
 
 # Mastodon
-The Mastodon client is supported via the [Mastodon.py library](https://mastodonpy.readthedocs.io/en/latest/#).
+The Mastodon client is supported via the [Mastodon.py library](https://mastodonpy.readthedocs.io/en/latest/#). Like many of the other clients supported by FeedSpora, Mastodon also requires registration of the FeedSpora client.  This is easily accomplished by editing and executing two Python scripts that can be found in the `...client_extras/Mastodon` sub-directory of the FeedSpora installation directory:
+1. Edit the `1_register_app.py` file and change the value of `api_base_url` to the value of your Mastodon instance.
+2. Execute the modified file by running the command `python 1_register_app.py` (this will create a file named `feedspora_clientcred.secret`)
+3. Edit the `2_app_login.py` file and change the value of
+   - `api_base_url` to the value of your Mastodon instance (the same value as in step 1 above),
+   - the value of _my_login_email@example.com_ to the email address you use to log in to your Mastodon instance, and
+   - the value of _incrediblygoodpassword_ to the password you use to log in to your Mastodon instance
+4. Execute the modified file by running the command `python 2_app_login.py` (this will create a file named `feedspora_usercred.secret`)
+5. The two files that are produced from the above will contain the values you should use in your `feedspora.yml` configuration file for your Mastodon client credentials:
+   * for `client_id`, use the value from the first line in the produced `feedspora_clientcred.secret` file
+   * for `client_secret`, use the value from the second line in the produced `feedspora_clientcred.secret` file
+   * for `access_token`, use the value in the produced `feedspora_usercred.secret` file
 
 # Shaarli
 - [Shaarli documentation](https://shaarli.readthedocs.io/en/latest/)
