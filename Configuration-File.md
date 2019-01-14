@@ -127,6 +127,7 @@ The `visibility` parameter imposes limits on who can see the postings:
 * _private_ - post will be visible only to followers 
 * _unlisted_ - post will be public but not appear on the public timeline 
 * _public_ - post will be public
+
 If not specified, the default as specified for the Mastodon account will apply.
 
 ## Shaarli (ShaarpyClient)
