@@ -7,26 +7,12 @@ The `feedspora.yml` configuration file defines:
 
 The `feedspora.yml.template` file provides a good starting point for defining your FeedSpora configuration.
 
-Because options can be provided on both a client- and feed-specific basis, FeedSpora's operation can be customized in a multitude of combinations.  For example, a configuration that allows a client to post a single entry from several different feeds, each of which is formatted differently and including different static tags.
+Because options can be provided on both a client- and feed-specific basis, FeedSpora's operation can be customized in a multitude of combinations.  For example, a configuration that allows a client to post a single entry from several different feeds, each of which is formatted differently and including different static tags.  Or, a configuration that includes the full content of a feed entry on one client but not on another.
 
-# accounts
-The **accounts** section is where the details of the clients are defined.  At least one client must be defined, of the supported types:
-* [Facebook (FacebookClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#facebook-facebookclient)
-* [Twitter (TweepyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#twitter-tweepyclient)
-* [LinkedIn (LinkedInClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#linkedin-linkedinclient)
-* [Diaspora (DiaspyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#diaspora-diaspyclient)
-* [WordPress (WPClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#wordpress-wpclient)
-* [Mastodon (MastodonClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#mastodon-mastodonclient)
-* [Shaarli (ShaarpyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#shaarli-shaarpyclient)
-
-You can also have multiple definitions of the same client, as long as their `name` attribute is different
-
-## Common Options
-None of the options below are required (except for `name`, within client specifications), but are provided to further customize the content of the postings created from feed items, and are supported by all clients and feeds.
+# Common Options
+None of the options below are required, but are provided to further customize the content of the postings created from feed items, and are supported by all clients and feeds.
 
 Feed-specific options will override client-specific options of the same name, with the exception of the `max_posts` option, which takes both client- and feed- specific settings into account during the posting process.
-### `name: 'My Client Name'`
-Specifies the name that will be used in logging or error messages, and defines the unique name for the specified client.  This option is not supported for feed configurations.
 ### `enabled: true`
 Provides a way to enable/disable a specific client/feed without needing to remove its specification.
 ### `url_shortener: 'None'`
@@ -75,6 +61,21 @@ If specified, image media from RSS feed sources will attempt to be included as p
 NOTE: This option is not supported by the Shaarli client
 ### `post_include_content: true`
 If specified, the content of the feed source (if present) will be included within the post.  Any hashtags at the end of this content will be removed and processed separately (see [the `tag_filter_opts` option above](https://github.com/aurelg/feedspora/wiki/Configuration-File#tag_filter_opts-)).
+
+# accounts
+The **accounts** section is where the details of the clients are defined.  At least one client must be defined, of the supported types:
+* [Facebook (FacebookClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#facebook-facebookclient)
+* [Twitter (TweepyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#twitter-tweepyclient)
+* [LinkedIn (LinkedInClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#linkedin-linkedinclient)
+* [Diaspora (DiaspyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#diaspora-diaspyclient)
+* [WordPress (WPClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#wordpress-wpclient)
+* [Mastodon (MastodonClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#mastodon-mastodonclient)
+* [Shaarli (ShaarpyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#shaarli-shaarpyclient)
+
+You can also have multiple definitions of the same client, as long as their `name` attribute is different
+
+### `- name: 'My Client Name'`
+This option is required as the first line for all client specifications.  It both specifies the name that will be used in logging or error messages, and defines the unique name for the specified client.
 
 ## Facebook (FacebookClient)
     type: 'FacebookClient'
@@ -150,8 +151,9 @@ Note that for the value of `url`, you should use whatever URL is shown once you 
 Shaarli is a primarily a link-sharing service, and so has no facility for associating media with any posted material (other than its internal mechanisms).  As a result, the `post_include_media` option is not supported for this client.
 
 # feeds
-The **feeds** section defines the path to either an RSS or Atom feed URL or file.  At least one feed must be defined, and all defined feeds will attempt to be read on each FeedSpora run.
-
-  - path: 'url_or_file_path_to_atom_or_rss_feed'
+The **feeds** section defines the locations where FeedSpora will find RSS or Atom sources for the postings it will make, using the defined clients.  At least one feed must be defined, and all defined/enabled feeds will attempt to be read on each FeedSpora run.
 
 Note that any of the options specified in the [Common Options](https://github.com/aurelg/feedspora/wiki/Configuration-File#common-options) section above can also be included with feed specifications.
+
+### `- path: 'url_or_file_path_to_atom_or_rss_feed'`
+Specifies the path to either an RSS or Atom feed URL or file.
