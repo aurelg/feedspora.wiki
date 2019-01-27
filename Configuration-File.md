@@ -3,8 +3,11 @@ The `feedspora.yml` configuration file defines:
   * their credentials
   * options defining the postings created
 * the RSS/Atom feed(s) that will be read for posting items
+  * options defining the postings created
 
 The `feedspora.yml.template` file provides a good starting point for defining your FeedSpora configuration.
+
+Because options can be provided on both a client- and feed-specific basis, FeedSpora's operation can be customized in a multitude of combinations.  For example, a configuration that allows a client to post a single entry from several different feeds, each of which is formatted differently and including different static tags.
 
 # accounts
 The **accounts** section is where the details of the clients are defined.  At least one client must be defined, of the supported types:
@@ -17,12 +20,15 @@ The **accounts** section is where the details of the clients are defined.  At le
 * [Shaarli (ShaarpyClient)](https://github.com/aurelg/feedspora/wiki/Configuration-File#shaarli-shaarpyclient)
 
 You can also have multiple definitions of the same client, as long as their `name` attribute is different
+
 ## Common Options
-None of the options below are required (except for `name`), but are provided to further customize the content of the postings created from feed items, and are supported by all clients.
+None of the options below are required (except for `name`, within client specifications), but are provided to further customize the content of the postings created from feed items, and are supported by all clients and feeds.
+
+Feed-specific options will override client-specific options of the same name, with the exception of the `max_posts` option, which takes both client- and feed- specific settings into account during the posting process.
 ### `name: 'My Client Name'`
-Specifies the name that will be used in logging or error messages, and defines the unique name for the specified client.
+Specifies the name that will be used in logging or error messages, and defines the unique name for the specified client.  This option is not supported for feed configurations.
 ### `enabled: true`
-Provides a way to enable/disable a specific client without needing to remove its specification.
+Provides a way to enable/disable a specific client/feed without needing to remove its specification.
 ### `url_shortener: 'None'`
 Defines the URL shortener that will be applied to the post-specific URL.  If this fails for any reason, the original
 link is used instead.  Supported choices include
@@ -44,15 +50,15 @@ See https://github.com/ellisonleao/pyshorteners.git for more information.
 ### `url_shortener_opts: = {}`
 Supplements the url_shortener choice with any additional keys, etc.
 ### `max_posts: 0`
-A zero value indicates that an unlimited number of postings are allowed.
+A zero value (or if this option is not specified) indicates that an unlimited number of postings are allowed.
 
 If this value is greater than 0, it defines the maximum number of feed entries to post on a per-run basis.
 
 If this value is less than 0, no postings are created, but an entry is created in the "published" database as if the posting _had_ been created.  This allows you to "seed" the published database, which is especially useful when first starting up posting of a feed that has a lot of entries and you were only interested in posting the most recent ones.
 ### `max_tags: 2`
-Specifies the maximum number of hashtags that will be included in the client posting.
+Specifies the maximum number of hashtags that will be included in the posting.
 ### `tags: 'tagA, tagB'`
-A comma-separated list of tags that will be added to every client posting (unless limited by length), and will supplement any tags found in the feed entry
+A comma-separated list of tags that will be added to every posting (unless limited by length), and will supplement any tags found in the feed entry.
 ### `tag_filter_opts: ''`
 A comma-separated list of options that will be applied to filtering tags.  Supported options include:
 * `ignore_title`: don't include tags found in the feed entry's title
@@ -60,15 +66,15 @@ A comma-separated list of options that will be applied to filtering tags.  Suppo
 * `ignore_category`: don't include tags found in the feed entry's category
 * `case-sensitive`: keeps tags of the same value but different case, which are normally filtered out
 ### `post_prefix: 'BEGIN-'`
-Client posts will start with the specified text.
+Posts will start with the specified text.
 ### `post_suffix: '-END'`
-Client post contents will end with the specified text, followed by the relevant link.
+Post contents will end with the specified text, followed by the relevant link.
 ### `post_include_media: true`
-If specified, image media from RSS feed sources will attempt to be included as part of the posted tweet.
+If specified, image media from RSS feed sources will attempt to be included as part of the post.
 
 NOTE: This option is not supported by the Shaarli client
 ### `post_include_content: true`
-If specified, the content of the RSS feed sources (if present) will be included within the posted tweet.  Any hashtags at the end of this content will be removed and processed separately (see [the `tag_filter_opts` option above](https://github.com/aurelg/feedspora/wiki/Configuration-File#tag_filter_opts-)).
+If specified, the content of the feed source (if present) will be included within the post.  Any hashtags at the end of this content will be removed and processed separately (see [the `tag_filter_opts` option above](https://github.com/aurelg/feedspora/wiki/Configuration-File#tag_filter_opts-)).
 
 ## Facebook (FacebookClient)
     type: 'FacebookClient'
@@ -141,7 +147,11 @@ All required authentication parameters are as associated with your Shaarli login
 
 Note that for the value of `url`, you should use whatever URL is shown once you log into your Shaarli account via a web browser (as an example, the value of `url` for the [public demo instance of Shaarli](https://demo.shaarli.org/) would be `https://demo.shaarli.org`).
 
-Shaarli is a primarily a link-sharing service, and so has no facility for associating media with any posted material, other than its internal mechanisms.  As a result, the `post_include_media` option is not supported for this client.
+Shaarli is a primarily a link-sharing service, and so has no facility for associating media with any posted material (other than its internal mechanisms).  As a result, the `post_include_media` option is not supported for this client.
 
 # feeds
 The **feeds** section defines the path to either an RSS or Atom feed URL or file.  At least one feed must be defined, and all defined feeds will attempt to be read on each FeedSpora run.
+
+  - path: 'url_or_file_path_to_atom_or_rss_feed'
+
+Note that any of the options specified in the [Common Options](https://github.com/aurelg/feedspora/wiki/Configuration-File#common-options) section above can also be included with feed specifications.
